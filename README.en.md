@@ -4,13 +4,13 @@
 
 A live wallpaper player for macOS: set a video, image, GIF or web page as your desktop wallpaper, playing full screen beneath your desktop icons.
 
-Version 2.1.0 · Requires macOS 14 or later · Runs on Macs with Apple silicon and Intel processors
+Version 2.1.1 · Requires macOS 14 or later · Runs on Macs with Apple silicon and Intel processors
 
 ## Installing and opening for the first time
 
 The installer is on the download page https://deskmotion.jiling.chat/ — please download it with a browser such as Safari or Chrome. When a friend installs DeskMotion for the first time, just send them this link (don't forward the installer through a chat app; see "The application can't be opened" in the FAQ for why).
 
-1. Double-click `DeskMotion-2.1.0.dmg` and drag **DeskMotion** to the Applications folder (labeled "应用程序" in the installer window).
+1. Double-click `DeskMotion-2.1.1.dmg` and drag **DeskMotion** to the Applications folder (labeled "应用程序" in the installer window).
 2. Double-click DeskMotion in Applications to open it.
 3. If macOS says the app can't be opened, or that the developer can't be verified:
    - Open System Settings → Privacy & Security, find the message about DeskMotion near the bottom, click "Open Anyway" and enter your password to confirm.
@@ -229,6 +229,7 @@ Measured on a 14-inch MacBook Pro (M5 Max, built-in display at 3024×1964): stea
 | Wallpaper Engine scene (played live, 30 fps) | under 1% for scenes whose picture doesn't move; about 1–14% for animated ones, depending on the scene | about 400 MB–1.8 GB, depending on the scene's textures and effects |
 | Paused | 0 | DeskMotion about 160 MB |
 
+- A looping video is read from the disk only for its first play or two and plays from memory after that: its file stays in the system's file cache ("Cached Files" in Activity Monitor's Memory tab), which isn't DeskMotion's memory; when other apps need it, the system takes it back and the file is read once more. When the videos playing add up to more than 1/16 of the memory (about 500 MB on an 8 GB Mac, 1 GB on a 16 GB one), those that don't fit are read as they play.
 - Video uses the system's hardware decoding and is the most power-efficient format; what a web wallpaper uses depends on the page itself.
 - The scene figures were measured offscreen in a test program with 31 Workshop scenes (no window compositing), not in the app, at the default 30 fps and High quality (for other settings see "Battery use" in the FAQ); the graphics card takes 0.04–4 ms per frame. A scene whose picture doesn't change with time stops drawing once it's drawn and draws again only when the mouse, the sound or a property changes, so it uses almost no CPU; a scene where only a clock moves also rests between its changes (ten times a second just its scripts take a step, and a frame is drawn only when the text changes); animated scenes of just pictures and simple materials take about 1–3%; scenes with many effects (dozens of drawing passes a frame) or many particles (thousands to tens of thousands worked out on the processor every frame) take more, about 4–14% as measured, and a scene with particles that keep moving draws every frame and never stops. The CPU share moves with the processor's clock at the time, so two measurements of one scene can differ by a factor of two. Scenes with many textures use more memory, two displays showing the same scene each hold their own copy, and a paused scene keeps its textures in memory (the "Paused" row doesn't include them).
 - GIFs that take up to 150 MB once decoded (such as 720p with dozens of frames) are decoded once and cached, so playing them uses almost no CPU. Larger GIFs can only be decoded while playing, which uses a lot more CPU, so they're converted to video on import and become as power-efficient as video wallpapers (see the table above). The same goes for animated WebP and APNG. Large GIFs imported earlier can be converted by right-clicking the wallpaper card → "Convert to Video (Saves Power)".
