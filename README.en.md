@@ -4,13 +4,13 @@
 
 A live wallpaper player for macOS: set a video, image, GIF or web page as your desktop wallpaper, playing full screen beneath your desktop icons.
 
-Version 2.1.1 · Requires macOS 14 or later · Runs on Macs with Apple silicon and Intel processors
+Version 2.1.2 · Requires macOS 14 or later · Runs on Macs with Apple silicon and Intel processors
 
 ## Installing and opening for the first time
 
 The installer is on the download page https://deskmotion.jiling.chat/ — please download it with a browser such as Safari or Chrome. When a friend installs DeskMotion for the first time, just send them this link (don't forward the installer through a chat app; see "The application can't be opened" in the FAQ for why).
 
-1. Double-click `DeskMotion-2.1.1.dmg` and drag **DeskMotion** to the Applications folder (labeled "应用程序" in the installer window).
+1. Double-click `DeskMotion-2.1.2.dmg` and drag **DeskMotion** to the Applications folder (labeled "应用程序" in the installer window).
 2. Double-click DeskMotion in Applications to open it.
 3. If macOS says the app can't be opened, or that the developer can't be verified:
    - Open System Settings → Privacy & Security, find the message about DeskMotion near the bottom, click "Open Anyway" and enter your password to confirm.
@@ -188,7 +188,7 @@ DeskMotion can import Wallpaper Engine video, web and scene wallpapers directly;
 
 ### Checking for updates and updating automatically
 
-- DeskMotion checks for a new version when it starts and once a day after that (on the download site in China first, then on GitHub if that fails); it doesn't download anything or open a window by itself. If you don't want this, turn off "Check for updates automatically" under "Settings…" → "General". You can also check at any time with menu bar → "Check for Updates…".
+- DeskMotion checks for a new version when it starts and once a day after that (it asks the download host dl.s2i2.si, then the download page's server, then GitHub, each only if the one before doesn't answer; updates are downloaded the same way); it doesn't download anything or open a window by itself. If you don't want this, turn off "Check for updates automatically" under "Settings…" → "General". You can also check at any time with menu bar → "Check for Updates…".
 - When there's a new version, a small red dot appears at the top right of the menu bar icon, you get a "DeskMotion x.y.z is available" notification (once per new version; the first time, macOS asks whether DeskMotion may send notifications, and the dot works either way), and "Update to Version x.y.z…" appears at the top of the menu bar menu. Click the notification or the menu item to read what's new in the "DeskMotion Update" window (the dot goes away once you have), then click "Update Now": DeskMotion downloads the new version (showing progress; you can cancel), verifies its signature, then quits, replaces itself and opens again. If any step fails, it tells you why and the old version keeps working.
 - If DeskMotion isn't somewhere it can replace itself (for example, opened straight from the installer or the Downloads folder, or without write permission), the button changes to "Go to Download Page"; download the new installer in your browser and install it again. So keep DeskMotion in the Applications folder.
 - You can't update while wallpapers are being imported; click "Update Now" once the import has finished.
